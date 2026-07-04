@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniCRM — a tiny client tracker</title>
+  <meta name="description" content="A lightweight CRM for freelancers and small teams: clients, deals and a pipeline — offline, no account needed." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">MiniCRM</span>
+    </div>
+    <div class="topbar__search">
+      <input id="search" type="search" placeholder="Search clients…" aria-label="Search clients" autocomplete="off" />
+    </div>
+    <div class="topbar__actions">
+      <button id="exportBtn" class="btn btn--ghost" type="button">Export</button>
+      <button id="addClient" class="btn btn--primary" type="button">+ New client</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"><!-- rendered by app.js --></section>
+
+  <main class="pipeline" id="pipeline"><!-- rendered by app.js --></main>
+
+  <dialog id="editor" class="editor">
+    <form class="editor__form" id="editorForm" method="dialog">
+      <h2 class="editor__title" id="editorTitle">New client</h2>
+      <div class="grid2">
+        <label class="field">
+          <span class="field__label">Name</span>
+          <input class="field__input" id="cName" name="name" maxlength="80" required autocomplete="off" />
+        </label>
+        <label class="field">
+          <span class="field__label">Company</span>
+          <input class="field__input" id="cCompany" name="company" maxlength="80" autocomplete="off" />
+        </label>
+      </div>
+      <div class="grid2">
+        <label class="field">
+          <span class="field__label">Contact</span>
+          <input class="field__input" id="cContact" name="contact" maxlength="120" placeholder="@telegram / email" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span class="field__label">Deal value ($)</span>
+          <input class="field__input" id="cValue" name="value" type="number" min="0" step="50" placeholder="0" />
+        </label>
+      </div>
+      <label class="field">
+        <span class="field__label">Stage</span>
+        <select class="field__input" id="cStage" name="stage">
+          <option value="lead">Lead</option>
+          <option value="talking">In touch</option>
+          <option value="won">Won</option>
+          <option value="lost">Lost</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field__label">Note</span>
+        <textarea class="field__input field__input--area" id="cNote" name="note" rows="2" maxlength="300"></textarea>
+      </label>
+      <div class="editor__actions">
+        <button class="btn btn--ghost" value="cancel" type="submit">Cancel</button>
+        <button class="btn btn--primary" value="save" type="submit">Save client</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="foot">
+    <span>Vanilla JS · your data stays in your browser.</span>
+    <a href="https://github.com/Ansagan359/mini-crm" target="_blank" rel="noopener">Source on GitHub</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
